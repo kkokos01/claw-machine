@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claw Machine</title>
+  <link rel="stylesheet" href="/styles/hud.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD Overlay -->
+  <div id="hud">
+    <div id="hud-left">
+      <div id="credits-display">CREDITS: <span id="credits-value">5</span></div>
+      <div id="grip-power">
+        <span>GRIP POWER</span>
+        <div id="grip-bar-container">
+          <div id="grip-bar-fill"></div>
+        </div>
+        <span id="grip-value">55%</span>
+      </div>
+      <div id="controls-legend">
+        <div>WASD / Arrows — Move</div>
+        <div>SPACE — Drop</div>
+        <div>R — Reset</div>
+      </div>
+    </div>
+
+    <div id="hud-right">
+      <div id="prizes-header">PRIZES</div>
+      <ul id="prize-list"></ul>
+    </div>
+  </div>
+
+  <!-- Status Banner -->
+  <div id="status-banner" class="hidden"></div>
+
+  <!-- Drop Arrow -->
+  <div id="drop-arrow" class="hidden">▼</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

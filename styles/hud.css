@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #0a0a0a;
+  font-family: 'Courier New', monospace;
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  z-index: 10;
+}
+
+#hud-left, #hud-right {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 200px;
+}
+
+#credits-display {
+  color: #00ff88;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+#credits-value {
+  color: #00ff88;
+}
+
+#grip-power {
+  margin-bottom: 12px;
+  color: #ffaa00;
+  font-size: 13px;
+}
+
+#grip-power span {
+  display: block;
+  margin-bottom: 4px;
+}
+
+#grip-bar-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+#grip-bar-fill {
+  height: 100%;
+  width: 55%;
+  background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff88);
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+
+#grip-value {
+  text-align: right;
+}
+
+#controls-legend {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+#hud-right {
+  text-align: right;
+}
+
+#prizes-header {
+  color: #ff44ff;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+#prize-list {
+  list-style: none;
+  color: #ff88ff;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+#status-banner {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 40px;
+  font-family: 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 8px;
+  z-index: 20;
+  transition: opacity 0.3s;
+}
+
+#status-banner.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#status-banner.success {
+  color: #00ffcc;
+  background: rgba(0, 255, 200, 0.1);
+  border: 2px solid #00ffcc;
+}
+
+#status-banner.dropping {
+  color: #ffcc00;
+  background: rgba(255, 200, 0, 0.1);
+  border: 2px solid #ffcc00;
+}
+
+#status-banner.fail {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  border: 2px solid #ff4444;
+}
+
+#status-banner.info {
+  color: #44aaff;
+  background: rgba(68, 170, 255, 0.1);
+  border: 2px solid #44aaff;
+}
+
+#drop-arrow {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #00ffcc;
+  font-size: 32px;
+  z-index: 15;
+  animation: bounce 0.8s ease-in-out infinite;
+}
+
+#drop-arrow.hidden {
+  display: none;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
